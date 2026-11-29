@@ -1,0 +1,32 @@
+{
+    "name": "galactic-parcel/php-fsm-event-sourcing",
+    "description": "Tutorial codebase: Finite State Machines, Event Sourcing, Time-Travel Debugging, and Projections in PHP 8.3",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.3",
+        "ext-json": "*",
+        "ext-pdo": "*",
+        "ext-pdo_sqlite": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "GalacticParcel\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "GalacticParcel\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "seed": "@php bin/seed.php",
+        "time-machine": "@php bin/time-machine.php",
+        "report": "@php bin/revenue-report.php",
+        "benchmark": "@php bin/benchmark.php"
+    }
+}
