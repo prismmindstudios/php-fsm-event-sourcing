@@ -2,7 +2,7 @@
 
 > **Making Impossible States Unrepresentable:** Kill boolean flag soup forever by combining a strict PHP 8.3 backed-enum **Finite State Machine**, lightweight **Event Sourcing** on SQLite, an interactive **CLI Time-Travel Debugger**, and retroactive **Read Projections**.
 
-This repository is the companion codebase for the **3-Part Video Mini-Series** and the **Dev.to Written Guide**.
+This repository is the companion codebase for the **3-Part Video Mini-Series** and the [**Dev.to Written Guide**](https://dev.to/emptyheap/making-impossible-states-unrepresentable-finite-state-machines-event-sourcing-in-php-83-2710).
 
 ## Requirements
 
