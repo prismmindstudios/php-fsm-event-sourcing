@@ -91,6 +91,38 @@ final class Order
         return $order;
     }
 
+    /**
+     * Time-Travel helper: reconstructs the Order state at a specific version (1-indexed).
+     *
+     * @param list<DomainEvent> $events
+     */
+    public static function reconstituteUpToVersion(array $events, int $maxVersion): self
+    {
+        $totalEvents = count($events);
+        if ($maxVersion < 1 || $maxVersion > $totalEvents) {
+            throw new OutOfRangeException(
+                sprintf('Version %d is out of range (1..%d).', $maxVersion, $totalEvents)
+            );
+        }
+
+        return self::reconstituteFromHistory(array_slice($events, 0, $maxVersion));
+    }
+
+    /**
+     * Time-Travel helper: reconstructs the Order state as it existed at `$pointInTime`.
+     *
+     * @param list<DomainEvent> $events
+     */
+    public static function reconstituteAt(array $events, DateTimeImmutable $pointInTime): self
+    {
+        $pastEvents = array_values(array_filter(
+            $events,
+            static fn (DomainEvent $e): bool => $e->occurredAt() <= $pointInTime,
+        ));
+
+        return self::reconstituteFromHistory($pastEvents);
+    }
+
     // ========================================================================
     // Domain Commands (Validate FSM + Guards -> recordThat)
     // ========================================================================
